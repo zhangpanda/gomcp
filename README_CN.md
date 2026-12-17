@@ -1,6 +1,6 @@
 # GoMCP
 
-[![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go)](https://go.dev)
+[![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat&logo=go)](https://go.dev)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v1.3.0-green.svg)](https://github.com/zhangpanda/gomcp/releases)
 [![gomcp MCP server](https://glama.ai/mcp/servers/zhangpanda/gomcp/badges/score.svg)](https://glama.ai/mcp/servers/zhangpanda/gomcp)
@@ -48,10 +48,10 @@ MCP 是 Anthropic 发布的开放协议，让 AI 应用（Claude Desktop、Curso
 
 | 要求 | 版本 |
 |------|------|
-| **Go** | ≥ 1.25 |
+| **Go** | ≥ 1.26 |
 | **MCP 协议** | 2024-11-05（向后兼容 2025-11-25） |
 
-> **关于 Go 1.25 最低版本要求。** GoMCP 的 `go.mod` 声明 `go 1.25.0`，以确保项目始终使用包含最新安全和运行时修复的工具链构建。如果你本地使用 Go 1.21+ 且保持默认的 `GOTOOLCHAIN=auto`，Go 会自动为你下载并使用匹配的工具链——无需手动升级。如果你显式设置了 `GOTOOLCHAIN=local`，请安装 Go 1.25+ 或取消该设置。
+> **关于 Go 1.26 最低版本要求。** GoMCP 的 `go.mod` 声明 `go 1.26.0`，以确保项目始终使用包含最新安全和运行时修复的工具链构建。如果你本地使用 Go 1.21+ 且保持默认的 `GOTOOLCHAIN=auto`，Go 会自动为你下载并使用匹配的工具链——无需手动升级。如果你显式设置了 `GOTOOLCHAIN=local`，请安装 Go 1.26+ 或取消该设置。
 
 ### 核心依赖
 

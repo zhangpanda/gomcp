@@ -1,6 +1,6 @@
 # GoMCP
 
-[![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go)](https://go.dev)
+[![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat&logo=go)](https://go.dev)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v1.3.0-green.svg)](https://github.com/zhangpanda/gomcp/releases)
 [![gomcp MCP server](https://glama.ai/mcp/servers/zhangpanda/gomcp/badges/score.svg)](https://glama.ai/mcp/servers/zhangpanda/gomcp)
@@ -48,10 +48,10 @@ MCP is the open protocol that lets AI applications (Claude Desktop, Cursor, Kiro
 
 | Requirement | Version |
 |-------------|---------|
-| **Go** | ≥ 1.25 |
+| **Go** | ≥ 1.26 |
 | **MCP Protocol** | 2024-11-05 (backward compatible with 2025-11-25) |
 
-> **Note on the Go 1.25 requirement.** GoMCP's `go.mod` declares `go 1.25.0` so the project always builds with the toolchain that ships current security and runtime fixes. If you are running Go 1.21+ locally with the default `GOTOOLCHAIN=auto`, Go will automatically download and use the matching toolchain for you — no manual upgrade is needed. If you have pinned `GOTOOLCHAIN=local`, install Go 1.25+ or unset the pin.
+> **Note on the Go 1.26 requirement.** GoMCP's `go.mod` declares `go 1.26.0` so the project always builds with the toolchain that ships current security and runtime fixes. If you are running Go 1.21+ locally with the default `GOTOOLCHAIN=auto`, Go will automatically download and use the matching toolchain for you — no manual upgrade is needed. If you have pinned `GOTOOLCHAIN=local`, install Go 1.26+ or unset the pin.
 
 ### Core Dependencies
 
