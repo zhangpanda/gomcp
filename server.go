@@ -19,6 +19,13 @@ import (
 
 const protocolVersion = "2025-11-25"
 
+// logSanitizer strips CR/LF from user-controlled values before they are
+// written to logs, so a malicious client cannot forge log entries
+// (CWE-117, CodeQL go/log-injection).
+var logSanitizer = strings.NewReplacer("\n", "", "\r", "")
+
+func sanitizeLogValue(v string) string { return logSanitizer.Replace(v) }
+
 // HandlerFunc is the simplest tool handler signature.
 type HandlerFunc func(ctx *Context) (*CallToolResult, error)
 
@@ -408,7 +415,7 @@ func (s *Server) handleRequestInternal(ctx context.Context, msg *jsonrpcMessage)
 	func() {
 		defer func() {
 			if r := recover(); r != nil {
-				s.logger.Error("panic in MCP dispatch", "method", msg.Method, "panic", fmt.Sprintf("%v", r))
+				s.logger.Error("panic in MCP dispatch", "method", sanitizeLogValue(msg.Method), "panic", fmt.Sprintf("%v", r))
 				resp = newResponse(msg.ID, ErrorResult(fmt.Sprintf("internal error: %v", r)))
 			}
 		}()
@@ -544,7 +551,7 @@ func (s *Server) handleToolsCall(parent *Context, msg *jsonrpcMessage) *jsonrpcM
 		}
 	}
 
-	c := forkContext(parent, args, s.logger.With("tool", toolName))
+	c := forkContext(parent, args, s.logger.With("tool", sanitizeLogValue(toolName)))
 	c.Set("_tool_name", toolName)
 
 	// attach session (header name matched case-insensitively, like net/http)
@@ -565,7 +572,7 @@ func (s *Server) handleToolsCall(parent *Context, msg *jsonrpcMessage) *jsonrpcM
 	func() {
 		defer func() {
 			if r := recover(); r != nil {
-				s.logger.Error("unrecovered panic in tool handler", "tool", toolName, "panic", fmt.Sprintf("%v", r))
+				s.logger.Error("unrecovered panic in tool handler", "tool", sanitizeLogValue(toolName), "panic", fmt.Sprintf("%v", r))
 				handlerErr = fmt.Errorf("internal error: %v", r)
 			}
 		}()
