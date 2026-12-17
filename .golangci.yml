@@ -18,6 +18,12 @@ linters:
     - forcetypeassert
     - musttag
   settings:
+    govet:
+      # The "inline" analyzer is new in the Go 1.26 toolchain and flags
+      # idiomatic reflect.Kind comparisons (e.g. t.Kind() == reflect.Ptr).
+      # Inlining those constants would hurt readability, so keep it off.
+      disable:
+        - inline
     errcheck:
       exclude-functions:
         - fmt.Fprint

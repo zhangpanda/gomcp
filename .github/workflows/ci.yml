@@ -18,7 +18,9 @@ jobs:
 
       - uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.8
+          # Must be built with Go >= 1.26 to analyze go.mod's go 1.26.0
+          # directive; v2.8 (built with go1.25) refuses to run.
+          version: v2.16
 
   test:
     # Cross-platform matrix so Windows-specific regressions (unix build
